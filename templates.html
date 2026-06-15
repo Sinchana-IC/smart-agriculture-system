@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <title>AgroAlert - {{ messages.welcome }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ lang }}">
+    <div class="dashboard">
+        <div class="top-bar">
+🌤️ {{ weather_translated.temp if weather_translated else 'N/A' }} - {{ farmer.location }}
+            <div class="lang-switch">
+                <a href="/dashboard?lang=en">🇬🇧</a>
+                <a href="/dashboard?lang=kn">🇮🇳 ಕ</a>
+                <a href="/dashboard?lang=hi">🇮🇳 ह</a>
+            </div>
+        </div>
+
+        {% if weather_translated %}
+        <div class="weather-card">
+            <div class="weather-main">
+                <h1>{{ weather_translated.temp }}</h1>
+                <div class="weather-details">
+                    <p>💧 {{ messages.humidity }}: {{ weather_translated.humidity }}</p>
+                    <p>🌬️ {{ messages.wind }}: {{ weather_translated.wind }}</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="recommendations">
+            <h3>{{ messages.recommendations }}</h3>
+            {% if recommendations %}
+                {% for rec in recommendations %}
+                <div class="rec-item">{{ rec }}</div>
+                {% endfor %}
+            {% endif %}
+            <div class="alert">{{ alert }}</div>
+        </div>
+
+        <div class="forecast-section">
+            <h3>🌤️ {% if lang == 'kn' %}3-ದಿನಗಳ ಪೂರ್ವಾನುಮಾನ{% elif lang == 'hi' %}3-दिन पूर्वानुमान{% else %}3-Day Forecast{% endif %}</h3>
+            <canvas id="weatherChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Multi-language chart labels
+        const lang = '{{ lang }}';
+        const labels = lang === 'kn' ? ['ಇಂದು', 'ನಾಳೆ', 'ಮೊದಲು'] : 
+                       lang === 'hi' ? ['आज', 'कल', 'परसों'] : ['Today', 'Tomorrow', 'Day 3'];
+        
+        new Chart(document.getElementById('weatherChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Temperature',
+                    data: [28, 30, 27],
+                    borderColor: '#ff6b6b',
+                    backgroundColor: 'rgba(255, 107, 107, 0.1)'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

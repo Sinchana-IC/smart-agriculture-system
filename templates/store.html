@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <title>{{ store_messages.title }} - AgroAlert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ lang }}">
+    <div class="dashboard">
+        <div class="top-bar">
+            <h2>🛒 {{ store_messages.title }} - {{ farmer.name }}</h2>
+            <div class="lang-switch">
+                <a href="/store?lang=en">🇬🇧 EN</a>
+                <a href="/store?lang=kn">🇮🇳 ಕನ್ನಡ</a>
+                <a href="/store?lang=hi">🇮🇳 हिंदी</a>
+            </div>
+            <a href="/dashboard?lang={{ lang }}" class="back-btn">← Dashboard</a>
+            <span class="cart-count">🛒 {{ cart_count }}</span>
+        </div>
+
+        <div class="store-grid">
+            {% if products %}
+                {% for product in products %}
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename='images/' + product.image) if product.image else 'https://via.placeholder.com/300x200/74b9ff/ffffff?text=' + product.name }}" alt="{{ product.name }}" class="product-image">
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <p class="description">{{ product.description }}</p>
+                        <div class="product-price">₹{{ "%.0f"|format(product.price) }}</div>
+                        <div class="stock">Stock: {{ product.stock }}</div>
+                        <button class="add-to-cart-btn" data-product-id="{{ product.id }}">{{ store_messages.add_to_cart }}</button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>{{ store_messages.no_products }}</p>
+            {% endif %}
+        </div>
+
+        {% if cart_count > 0 %}
+        <div class="cart-summary">
+            <h3>{{ store_messages.view_cart.format(cart_count) }}</h3>
+            <p>Items in cart: {{ cart|join(', ') }}</p>
+            <button onclick="clearCart()">Clear Cart</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        const lang = '{{ lang }}';
+        // Store-specific JS will be added in script.js update
+    </script>
+</body>
+</html>

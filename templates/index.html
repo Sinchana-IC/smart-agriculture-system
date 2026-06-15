@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 AgroAlert - {{ messages.welcome }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;family=Noto+Sans+Kannada:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ lang }}">
+    <div class="container">
+        <header>
+            <div class="lang-switch">
+                <a href="?lang=en" class="lang-btn">🇬🇧 EN</a>
+                <a href="?lang=kn" class="lang-btn">🇮🇳 ಕನ್ನಡ</a>
+                <a href="?lang=hi" class="lang-btn">🇮🇳 हिंदी</a>
+            </div>
+            <h1>🌾 <strong>{{ messages.welcome }}</strong></h1>
+        </header>
+
+        <div class="register-form">
+            <h2>{{ messages.register }}</h2>
+            <form id="registerForm">
+                <input type="text" id="name" placeholder="{{ messages.name }}" required>
+                <input type="tel" id="phone" placeholder="{{ messages.phone }}" required>
+                <input type="text" id="location" placeholder="{{ messages.location }}" required>
+                <div class="geo-container" style="margin-top: 5px;"></div>
+                
+                <select id="crop" required>
+                    <option value="">{{ messages.crop }}</option>
+                    <option value="rice">{{ messages.rice }}</option>
+                    <option value="wheat">{{ messages.wheat }}</option>
+                    <option value="tomato">{{ messages.tomato }}</option>
+                </select>
+                
+                <select id="language">
+                    <option value="en" {% if lang == 'en' %}selected{% endif %}>English 🇬🇧</option>
+                    <option value="kn" {% if lang == 'kn' %}selected{% endif %}>ಕನ್ನಡ 🇮🇳</option>
+                    <option value="hi" {% if lang == 'hi' %}selected{% endif %}>हिंदी 🇮🇳</option>
+                </select>
+                
+                <button type="submit">{{ messages.submit }}</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

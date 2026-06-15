@@ -1,0 +1,85 @@
+/* Language-specific fonts */
+body.en { font-family: 'Segoe UI', sans-serif; }
+body.kn { font-family: 'Noto Sans Kannada', sans-serif; }
+body.hi { font-family: 'Noto Sans Devanagari', sans-serif; }
+
+:lang(kn) { font-family: 'Noto Sans Kannada', sans-serif; }
+:lang(hi) { font-family: 'Noto Sans Devanagari', sans-serif; }
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    direction: ltr; /* RTL support if needed */
+}
+
+.lang-switch {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.lang-btn, .lang-switch a {
+    padding: 8px 15px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.lang-btn:hover, .lang-switch a:hover {
+    background: white;
+    color: #667eea;
+    transform: scale(1.05);
+}
+
+.weather-card {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.weather-main h1 {
+    font-size: 4em;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.weather-details {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.alert {
+    background: linear-gradient(45deg, #fdcb6e, #e17055);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* RTL Support for Hindi (optional) */
+body.hi {
+    direction: ltr; /* Keep LTR for better UX */
+}

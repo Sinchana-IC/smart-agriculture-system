@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <title>AgroAlert - {{ messages.welcome }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&amp;family=Noto+Sans+Kannada:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ lang }}">
+    <div class="dashboard">
+        <div class="top-bar">
+            <h2>🌤️ {{ (weather_translated and weather_translated.temp) or 'Weather N/A' }} | Location: {{ farmer.location or 'Not set' }}</h2>
+            <div class="dashboard-nav">
+                <a href="/store?lang={{ lang }}" class="store-nav-btn">🛒 Store</a>
+            </div>
+            <div class="lang-switch">
+                <a href="/dashboard?lang=en">🇬🇧 EN</a>
+                <a href="/dashboard?lang=kn">🇮🇳 ಕನ್ನಡ</a>
+                <a href="/dashboard?lang=hi">🇮🇳 हिंदी</a>
+            </div>
+        </div>
+
+        <!-- New Features Section -->
+        <div class="features-section">
+            <div class="feature-card voice-assistant">
+                <h3>{{ messages.voice_assistant }}</h3>
+                <button id="voiceBtn" class="voice-btn">🎤 Start Voice</button>
+                <div id="voiceOutput"></div>
+            </div>
+            <div class="feature-card">
+                <h3>{{ messages.search_land }}</h3>
+                <input type="text" id="landSearch" placeholder="e.g., farm land near Bangalore">
+                <button id="searchLandBtn">Search 🗺️</button>
+                <div id="map" style="height: 400px; width: 100%; margin-top: 10px; border-radius: 10px;"></div>
+            </div>
+            <div class="feature-card">
+                <h3>{{ messages.google_search }}</h3>
+                <input type="text" id="googleQuery" placeholder="agri tips, crop diseases...">
+                <button id="googleSearchBtn">Search 🔍</button>
+                <div id="searchResults"></div>
+            </div>
+        </div>
+
+        {% if weather_translated %}
+        <div class="weather-card">
+            <div class="weather-main">
+                <h1>{{ weather_translated.temp }}</h1>
+                <div class="weather-details">
+                    <p>💧 {{ messages.humidity }}: {{ weather_translated.humidity }}</p>
+                    <p>🌬️ {{ messages.wind }}: {{ weather_translated.wind }}</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="recommendations">
+            <h3>{{ messages.recommendations }}</h3>
+            {% if recommendations %}
+                {% for rec in recommendations %}
+                <div class="rec-item">{{ rec }}</div>
+                {% endfor %}
+            {% else %}
+                <p>No recommendations available</p>
+            {% endif %}
+            <div class="alert">{{ alert }}</div>
+        </div>
+
+        <div class="forecast-section">
+            <h3>3-Day Forecast</h3>
+            <canvas id="weatherChart"></canvas>
+        </div>
+    </div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key={{ MAPS_JS_KEY or "" }}&libraries=places&callback=initMap" async defer></script>
+    <script>
+        const lang = '{{ lang }}';
+        const mapsKey = '{{ MAPS_JS_KEY or "" }}';
+        const cseId = '{{ CSE_ID or "" }}';
+
+        let map;
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: {lat: 12.9716, lng: 77.5946}, // Default Bangalore
+                zoom: 12
+            });
+        }
+
+        const labels = lang === 'kn' ? ['ಇಂದು', 'ನಾಳೆ', 'ಮೊದಲು'] : 
+                       lang === 'hi' ? ['आज', 'कल', 'परसों'] : ['Today', 'Tomorrow', 'Day 3'];
+        
+        new Chart(document.getElementById('weatherChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: lang === 'kn' ? 'ಅಂಕಣ' : lang === 'hi' ? 'तापमान' : 'Temperature',
+                    data: [28, 30, 27],
+                    borderColor: '#ff6b6b',
+                    backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
